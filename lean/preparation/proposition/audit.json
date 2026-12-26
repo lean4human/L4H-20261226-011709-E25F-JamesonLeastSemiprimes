@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The non-strict order includes equal prime factors, and zero and one have no such factorization.",
+      "clause": "primepair",
+      "conclusion": "A product of two primes is accepted, and commutativity orders any factor pair.",
+      "definitions": "The equality m equals the product ties both witnesses to the same natural argument.",
+      "dependencies": "The check uses the natural prime predicate and natural multiplication with no square-free restriction.",
+      "hypotheses": "Both factors must be prime and the first factor is at most the second, as in line four.",
+      "nonvacuity": "The source example starts with twenty-five and admits five as both prime witnesses.",
+      "quantifiers": "For each natural start or iterate the definition asks for two natural factors and prime proofs.",
+      "scope_and_credit": "This is Jameson's semiprime condition in line four and agrees with the linked A001358 definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For fifty-five the large factor eleven has two digits, giving five hundred eleven.",
+      "clause": "order",
+      "conclusion": "The smaller factor is shifted by the larger factor's digit width before adding the larger factor.",
+      "definitions": "The least prime factor and the quotient are respectively the smaller and larger factors.",
+      "dependencies": "Natural decimal digits provide the width. The same arithmetic identity follows from little-endian ofDigits on appended lists.",
+      "hypotheses": "A semiprime has two positive prime factors. Thus the quotient has a positive decimal width.",
+      "nonvacuity": "The equal-factor case twenty-five maps to fifty-five, as required by the source example.",
+      "quantifiers": "The step has one input m, and the target uses its value on every semiprime before the exit.",
+      "scope_and_credit": "Line four and A106554 put the smaller factor first. The pinned para1lel draft gives the digit-place identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one, the universal statement has just the start condition at zero.",
+      "clause": "count",
+      "conclusion": "All n counted positions must be semiprime, without allowing an omitted interior test.",
+      "definitions": "Iteration starts at the identity iterate, and every counted value satisfies chainSemiprime.",
+      "dependencies": "The iterate notation uses the order of repeated application of the single natural function chainNext.",
+      "hypotheses": "Both public targets use positive n, so j equal to zero always tests the start.",
+      "nonvacuity": "The start twenty-five gives twenty-five, fifty-five, and five hundred eleven as the three counted positions.",
+      "quantifiers": "The bounded universal quantifier runs over all natural j from zero up to n minus one.",
+      "scope_and_credit": "Jameson's first-term and last-term convention is explicit in lines four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one, the successor of the start must fail, and the start remains counted.",
+      "clause": "exit",
+      "conclusion": "A later failure cannot witness this length if the nth iterate is still semiprime.",
+      "definitions": "The complement of chainSemiprime rejects any natural that is not a product of two primes.",
+      "dependencies": "Only the chainSemiprime predicate is negated. There is no substitute requirement that the exit be prime.",
+      "hypotheses": "Combined with the earlier tests, the nth iterate is the first possible failure.",
+      "nonvacuity": "The example at twenty-five exits at the prime seven hundred seventy-three after three steps.",
+      "quantifiers": "For each candidate start and requested length the negative condition is at exactly position n.",
+      "scope_and_credit": "Lines four and five exclude the first failure. The worked example on line eleven illustrates the endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the set is empty there is no least-start witness. Equality with another minimum is harmless.",
+      "clause": "least",
+      "conclusion": "IsLeast requires both membership and the lower-bound inequality for all other admissible starts.",
+      "definitions": "Its domain is the set of starts with exactChain for the same length.",
+      "dependencies": "Natural well ordering identifies existence of a least element with nonemptiness, as checked via Nat.find.",
+      "hypotheses": "For positive length this admissible set contains only semiprime starts, by the zero iterate test.",
+      "nonvacuity": "At length one, six is admissible while four has length two. This distinguishes leastness from ordering by length.",
+      "quantifiers": "For each requested length IsLeast compares the witness with every admitted natural start.",
+      "scope_and_credit": "The word Smallest on line four requires leastness. The external open statement phrases it as an existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start at position zero is six, while four at position one attains length two.",
+      "clause": "early",
+      "conclusion": "Every one of these literal starts must attain and minimize its own length.",
+      "definitions": "The literal initial segment concatenates the source's S record into a single natural-number list.",
+      "dependencies": "The check uses finite list lookup and the shared minimum predicate. No extrapolation of the values occurs.",
+      "hypotheses": "Each position uses its own exactChain predicate. The recorded starts need not be increasing.",
+      "nonvacuity": "The first eleven minima were independently checked through the largest of those starts. All thirteen starts attain the stated lengths.",
+      "quantifiers": "Positions zero through twelve of the list determine thirteen separate positive lengths.",
+      "scope_and_credit": "Line two supplies these values. The frozen credits assign initial data to Jameson and later entries through fourteen to Marcus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Position fifteen is the last valid list position and corresponds to length sixteen.",
+      "clause": "late",
+      "conclusion": "The proposition asserts exact leastness for the three entries in addition to their attaining starts.",
+      "definitions": "The final three entries are the literal continuation stored in the T record on line three.",
+      "dependencies": "Naturals and the finite index avoid overflow or truncation of the larger literal start values.",
+      "hypotheses": "Each listed value is tested against all starts of the same length, irrespective of size ordering between lengths.",
+      "nonvacuity": "An independent replay confirmed the last three chain lengths and exits. Their asserted leastness is still a proof obligation.",
+      "quantifiers": "Positions thirteen, fourteen, and fifteen correspond exactly to lengths fourteen, fifteen, and sixteen.",
+      "scope_and_credit": "Lines twenty-six and twenty-seven credit Marcus through fourteen and Branicky for fifteen and sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first position has length one and the final position has length sixteen.",
+      "clause": "indices",
+      "conclusion": "The conjunction ties the size of the table and each entry's length and leastness to the same list.",
+      "definitions": "Adding one to a zero-based list position gives the source's positive sequence index.",
+      "dependencies": "List.length and List.get on Fin prevent the last or first entry from being silently excluded.",
+      "hypotheses": "The offset is one, and there is no rule for a zero length or a seventeenth table entry.",
+      "nonvacuity": "The list has sixteen numerals and length-three is witnessed by position two at twenty-five.",
+      "quantifiers": "The Fin index ranges over each of the sixteen positions by the explicit list length equation.",
+      "scope_and_credit": "The frozen offset on line twenty-four and the S and T records fix the precise finite scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57f23cadaf024bc85b0a7e5047187451ce4f8cdd24f38b3bc9ab074f37bd4fc7",
+  "repository": "lean4human/L4H-20261226-011709-E25F-JamesonLeastSemiprimes",
+  "reviewer_operation": "site-review-0D5cwxYcZwqEHIPNPN0mZ91vRN4fZWJ2Mtzh4OV_zpo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited definition orders both prime factors, implements the same decimal step, and checks each position from zero through the first exit. Natural leastness requires both attainment and a bound on every other start with the same length. The list is textually identical to both frozen data records, with offset one and exactly sixteen entries. The replay checked every attaining chain and the first eleven minima. The other five minimum claims remain in the proposition and are not treated as verified by the replay.",
+  "source_digest": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee",
+  "target_id": "proposition"
+}
