@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with primes p<=q",
+      "id": "primepair",
+      "lean_fragment": "p.Prime ∧ q.Prime ∧ p ≤ q ∧ m = p * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decimal concatenation of p followed by q",
+      "id": "order",
+      "lean_fragment": "p * 10 ^ (Nat.digits 10 q).length + q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly n semiprimes",
+      "id": "count",
+      "lean_fragment": "∀ j : ℕ, j < n → chainSemiprime (chainNext^[j] m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "stopping when the result is not semiprime",
+      "id": "exit",
+      "lean_fragment": "¬ chainSemiprime (chainNext^[n] m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Smallest semiprime",
+      "id": "least",
+      "lean_fragment": "IsLeast {x : ℕ | exactChain n x} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6,4,25,10,183,161,1126,4891,1253,250231,100462,49869178,234139657,",
+      "id": "early",
+      "lean_fragment": "6,4,25,10,183,161,1126,4891,1253,250231,100462,49869178,234139657,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "68279314,2318271253,636542506",
+      "id": "late",
+      "lean_fragment": "68279314,2318271253,636542506",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6,4,25,10",
+      "id": "indices",
+      "lean_fragment": "leastChainStart (i.val + 1) (chainStarts.get i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4e977462002fbeb1e083ad3fca27294592b3f1c9",
+  "reading": {
+    "en": {
+      "contribution": "This asks for the exact minima, including the two longest chains reported by Branicky.",
+      "credit": "Philip Jameson supplied the first eleven values. Michel Marcus supplied entries twelve through fourteen and Michael S. Branicky supplied entries fifteen and sixteen. I checked all sixteen lengths and the first eleven minima.",
+      "motivation": "Why does a chain of length two start at a smaller number than the shortest chain of length one?",
+      "statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nThe least starts for the first $16$ lengths are\n\n$(a(1),\\ldots,a(4))=(6, 4, 25, 10)$  \n$(a(5),\\ldots,a(8))=(183, 161, 1126, 4891)$  \n$(a(9),\\ldots,a(12))=(1253, 250231, 100462, 49869178)$  \n$(a(13),\\ldots,a(16))=(234139657, 68279314, 2318271253, 636542506)$",
+      "title": "Least starting semiprimes for sixteen exact chain lengths"
+    },
+    "zh": {
+      "contribution": "这里要求核对精确的最小值，包括 Branicky 报告的最长两条链。",
+      "credit": "Philip Jameson 给出前十一项，Michel Marcus 补充第十二至十四项，Michael S. Branicky 补充第十五、十六项。我复核了十六条链的长度和前十一项的最小性。",
+      "motivation": "为什么长度为二的链可以从比长度为一的链更小的数开始？",
+      "statement": "半素数是两个素数 $p\\le q$ 的乘积 $p q$，允许 $p=q$。把 $p$ 和 $q$ 的通常十进制写法按此顺序拼接成一个整数，用它替换原数。从一个半素数出发，只要当前数仍是半素数就继续。链长包括起点和后续每个半素数。遇到第一个非半素数时停止，该数不计入链长。对 $n\\ge1$，若存在长度恰为 $n$ 的链，记其最小起点为 $a(n)$。\n\n前 $16$ 种长度对应的最小起点如下。\n\n$(a(1),\\ldots,a(4))=(6, 4, 25, 10)$  \n$(a(5),\\ldots,a(8))=(183, 161, 1126, 4891)$  \n$(a(9),\\ldots,a(12))=(1253, 250231, 100462, 49869178)$  \n$(a(13),\\ldots,a(16))=(234139657, 68279314, 2318271253, 636542506)$",
+      "title": "前十六种链长的最小起始半素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-011709-E25F-JamesonLeastSemiprimes",
+  "review_scope": {
+    "boundary_cases": "The first length is one. There is no monotonicity assumption on the least starts.",
+    "correspondence": {
+      "conclusion": "Every entry of the list is the least start for its length.",
+      "correspondence": "List position zero gives the start for length one. Each of the sixteen comparisons asserts both attainment and leastness.",
+      "definitions": "For a semiprime the least prime factor is the smaller factor and division gives the larger one, with equality allowed. Multiplying the smaller factor by a power of ten shifts it left by exactly the number of digits in the larger factor. Adding the latter places its digits on the right. The initial value is iterate zero. Each iterate before the exit is required to be a semiprime, so the auxiliary function is never used beyond the exit.",
+      "hypotheses": "The integer length is between one and sixteen inclusive.",
+      "reviewer": "site-review-0D5cwxYcZwqEHIPNPN0mZ91vRN4fZWJ2Mtzh4OV_zpo",
+      "scope": "The first length is one. There is no monotonicity assumption on the least starts.",
+      "source_statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nThe least starts for the first $16$ lengths are\n\n$(a(1),\\ldots,a(4))=(6, 4, 25, 10)$  \n$(a(5),\\ldots,a(8))=(183, 161, 1126, 4891)$  \n$(a(9),\\ldots,a(12))=(1253, 250231, 100462, 49869178)$  \n$(a(13),\\ldots,a(16))=(234139657, 68279314, 2318271253, 636542506)$"
+    },
+    "dependencies": "Natural numbers, primes, decimal place value, function iteration and least elements.",
+    "domains": "For a semiprime the least prime factor is the smaller factor and division gives the larger one, with equality allowed. Multiplying the smaller factor by a power of ten shifts it left by exactly the number of digits in the larger factor. Adding the latter places its digits on the right. The initial value is iterate zero. Each iterate before the exit is required to be a semiprime, so the auxiliary function is never used beyond the exit.",
+    "nonvacuity": "Six is followed by twenty three. Four is followed by twenty two and then by two hundred eleven.",
+    "preparer": "site-publication-4e977462002fbeb1e083ad3fca27294592b3f1c9",
+    "reviewer": "site-review-0D5cwxYcZwqEHIPNPN0mZ91vRN4fZWJ2Mtzh4OV_zpo",
+    "source_sha256": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee",
+    "target_digest": "86641b337fc887e6cfaf2fda4f422695d70d95ebc0e65be6dcda1c9912da2df9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Philip Jameson",
+      "Michel Marcus",
+      "Michael S. Branicky"
+    ],
+    "locator": "Philip Jameson, OEIS A395284, revision thirty one, lines two through five, initial terms and length convention. Offset on line twenty four and credits on lines twenty five to twenty seven.",
+    "path": "README.md",
+    "prior_credit": "Philip Jameson supplied the first eleven values. Michel Marcus supplied entries twelve through fourteen and Michael S. Branicky supplied entries fifteen and sixteen. I checked all sixteen lengths and the first eleven minima.",
+    "revision": "4e977462002fbeb1e083ad3fca27294592b3f1c9",
+    "sha256": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee"
+  },
+  "source_digest": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee",
+  "sources": {
+    "README.md": {
+      "sha256": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Order.Bounds.Defs\nimport Mathlib.Logic.Function.Iterate\n\ndef chainSemiprime (m : ℕ) : Prop :=\n  ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≤ q ∧ m = p * q\n\ndef chainNext (m : ℕ) : ℕ :=\n  let p := m.minFac\n  let q := m / p\n  p * 10 ^ (Nat.digits 10 q).length + q\n\ndef exactChain (n m : ℕ) : Prop :=\n  (∀ j : ℕ, j < n → chainSemiprime (chainNext^[j] m)) ∧\n  ¬ chainSemiprime (chainNext^[n] m)\n\ndef leastChainStart (n m : ℕ) : Prop :=\n  IsLeast {x : ℕ | exactChain n x} m\n\ndef chainStarts : List ℕ :=\n  [6,4,25,10,183,161,1126,4891,1253,250231,100462,49869178,234139657,\n   68279314,2318271253,636542506]\n\ndef wishpool_target_prop : Prop :=\n  chainStarts.length = 16 ∧\n    ∀ i : Fin chainStarts.length, leastChainStart (i.val + 1) (chainStarts.get i)\n",
+    "state": "preparing",
+    "target_digest": "86641b337fc887e6cfaf2fda4f422695d70d95ebc0e65be6dcda1c9912da2df9"
+  },
+  "target_id": "proposition"
+}
