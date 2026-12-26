@@ -9,5 +9,35 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-011709-E25F-JamesonLeastSemiprimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "86641b337fc887e6cfaf2fda4f422695d70d95ebc0e65be6dcda1c9912da2df9",
+      "source": {
+        "revision": "4e977462002fbeb1e083ad3fca27294592b3f1c9",
+        "path": "README.md",
+        "sha256": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee",
+        "authors": [
+          "Philip Jameson",
+          "Michel Marcus",
+          "Michael S. Branicky"
+        ],
+        "locator": "Philip Jameson, OEIS A395284, revision thirty one, lines two through five, initial terms and length convention. Offset on line twenty four and credits on lines twenty five to twenty seven.",
+        "prior_credit": "Philip Jameson supplied the first eleven values. Michel Marcus supplied entries twelve through fourteen and Michael S. Branicky supplied entries fifteen and sixteen. I checked all sixteen lengths and the first eleven minima."
+      },
+      "reading": {
+        "en": {
+          "statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nThe least starts for the first $16$ lengths are\n\n$(a(1),\\ldots,a(4))=(6, 4, 25, 10)$  \n$(a(5),\\ldots,a(8))=(183, 161, 1126, 4891)$  \n$(a(9),\\ldots,a(12))=(1253, 250231, 100462, 49869178)$  \n$(a(13),\\ldots,a(16))=(234139657, 68279314, 2318271253, 636542506)$",
+          "title": "Least starting semiprimes for sixteen exact chain lengths",
+          "value": "This asks for the exact minima, including the two longest chains reported by Branicky."
+        },
+        "zh": {
+          "statement": "半素数是两个素数 $p\\le q$ 的乘积 $p q$，允许 $p=q$。把 $p$ 和 $q$ 的通常十进制写法按此顺序拼接成一个整数，用它替换原数。从一个半素数出发，只要当前数仍是半素数就继续。链长包括起点和后续每个半素数。遇到第一个非半素数时停止，该数不计入链长。对 $n\\ge1$，若存在长度恰为 $n$ 的链，记其最小起点为 $a(n)$。\n\n前 $16$ 种长度对应的最小起点如下。\n\n$(a(1),\\ldots,a(4))=(6, 4, 25, 10)$  \n$(a(5),\\ldots,a(8))=(183, 161, 1126, 4891)$  \n$(a(9),\\ldots,a(12))=(1253, 250231, 100462, 49869178)$  \n$(a(13),\\ldots,a(16))=(234139657, 68279314, 2318271253, 636542506)$",
+          "title": "前十六种链长的最小起始半素数",
+          "value": "这里要求核对精确的最小值，包括 Branicky 报告的最长两条链。"
+        }
+      }
+    }
+  }
 }
