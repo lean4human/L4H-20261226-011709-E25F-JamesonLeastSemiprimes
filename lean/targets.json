@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "86641b337fc887e6cfaf2fda4f422695d70d95ebc0e65be6dcda1c9912da2df9",
-      "source": {
-        "revision": "4e977462002fbeb1e083ad3fca27294592b3f1c9",
-        "path": "README.md",
-        "sha256": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee",
-        "authors": [
-          "Philip Jameson",
-          "Michel Marcus",
-          "Michael S. Branicky"
-        ],
-        "locator": "Philip Jameson, OEIS A395284, revision thirty one, lines two through five, initial terms and length convention. Offset on line twenty four and credits on lines twenty five to twenty seven.",
-        "prior_credit": "Philip Jameson supplied the first eleven values. Michel Marcus supplied entries twelve through fourteen and Michael S. Branicky supplied entries fifteen and sixteen. I checked all sixteen lengths and the first eleven minima."
-      },
       "reading": {
         "en": {
           "statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nThe least starts for the first $16$ lengths are\n\n$(a(1),\\ldots,a(4))=(6, 4, 25, 10)$  \n$(a(5),\\ldots,a(8))=(183, 161, 1126, 4891)$  \n$(a(9),\\ldots,a(12))=(1253, 250231, 100462, 49869178)$  \n$(a(13),\\ldots,a(16))=(234139657, 68279314, 2318271253, 636542506)$",
@@ -37,7 +23,45 @@
           "title": "前十六种链长的最小起始半素数",
           "value": "这里要求核对精确的最小值，包括 Branicky 报告的最长两条链。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first length is one. There is no monotonicity assumption on the least starts.",
+        "correspondence": {
+          "conclusion": "Every entry of the list is the least start for its length.",
+          "correspondence": "List position zero gives the start for length one. Each of the sixteen comparisons asserts both attainment and leastness.",
+          "definitions": "For a semiprime the least prime factor is the smaller factor and division gives the larger one, with equality allowed. Multiplying the smaller factor by a power of ten shifts it left by exactly the number of digits in the larger factor. Adding the latter places its digits on the right. The initial value is iterate zero. Each iterate before the exit is required to be a semiprime, so the auxiliary function is never used beyond the exit.",
+          "hypotheses": "The integer length is between one and sixteen inclusive.",
+          "reviewer": "site-review-0D5cwxYcZwqEHIPNPN0mZ91vRN4fZWJ2Mtzh4OV_zpo",
+          "scope": "The first length is one. There is no monotonicity assumption on the least starts.",
+          "source_statement": "A semiprime is a product $p q$ of primes with $p\\le q$, allowing equality. Replace it by the integer whose ordinary decimal expansion is obtained by writing $p$ followed by $q$. Start at a semiprime and repeat while the current integer is a semiprime. The length counts the starting integer and every subsequent semiprime. The first integer that is not a semiprime ends the process and is excluded. For $n\\ge1$, let $a(n)$ be the least start giving length exactly $n$, if one exists.\n\nThe least starts for the first $16$ lengths are\n\n$(a(1),\\ldots,a(4))=(6, 4, 25, 10)$  \n$(a(5),\\ldots,a(8))=(183, 161, 1126, 4891)$  \n$(a(9),\\ldots,a(12))=(1253, 250231, 100462, 49869178)$  \n$(a(13),\\ldots,a(16))=(234139657, 68279314, 2318271253, 636542506)$"
+        },
+        "dependencies": "Natural numbers, primes, decimal place value, function iteration and least elements.",
+        "domains": "For a semiprime the least prime factor is the smaller factor and division gives the larger one, with equality allowed. Multiplying the smaller factor by a power of ten shifts it left by exactly the number of digits in the larger factor. Adding the latter places its digits on the right. The initial value is iterate zero. Each iterate before the exit is required to be a semiprime, so the auxiliary function is never used beyond the exit.",
+        "evidence": {
+          "audit_sha256": "e7a4c5b6c0f003cfad80c9a16d4f8b8163317d177a4e5764971430b8c3831e52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57f23cadaf024bc85b0a7e5047187451ce4f8cdd24f38b3bc9ab074f37bd4fc7"
+        },
+        "nonvacuity": "Six is followed by twenty three. Four is followed by twenty two and then by two hundred eleven.",
+        "preparer": "site-publication-4e977462002fbeb1e083ad3fca27294592b3f1c9",
+        "reviewer": "site-review-0D5cwxYcZwqEHIPNPN0mZ91vRN4fZWJ2Mtzh4OV_zpo",
+        "source_sha256": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee",
+        "target_digest": "86641b337fc887e6cfaf2fda4f422695d70d95ebc0e65be6dcda1c9912da2df9"
+      },
+      "source": {
+        "authors": [
+          "Philip Jameson",
+          "Michel Marcus",
+          "Michael S. Branicky"
+        ],
+        "locator": "Philip Jameson, OEIS A395284, revision thirty one, lines two through five, initial terms and length convention. Offset on line twenty four and credits on lines twenty five to twenty seven.",
+        "path": "README.md",
+        "prior_credit": "Philip Jameson supplied the first eleven values. Michel Marcus supplied entries twelve through fourteen and Michael S. Branicky supplied entries fifteen and sixteen. I checked all sixteen lengths and the first eleven minima.",
+        "revision": "4e977462002fbeb1e083ad3fca27294592b3f1c9",
+        "sha256": "c1d4ca3cd31ef07fcb4548869625365032d0492c4c42a73146dc92351c2e3aee"
+      },
+      "state": "ready",
+      "target_digest": "86641b337fc887e6cfaf2fda4f422695d70d95ebc0e65be6dcda1c9912da2df9"
     }
   }
 }
